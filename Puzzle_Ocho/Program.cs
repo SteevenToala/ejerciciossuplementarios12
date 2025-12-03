@@ -2,6 +2,14 @@
 using PuzzleOcho.ModoManual;
 using PuzzleOcho.ModoAutomatico;
 
+/// <summary>
+/// PATRÓN STRATEGY aplicado de forma simple:
+/// - IEstrategiaDeResolucion: define el contrato
+/// - ResolverAutomaticamente: estrategia con IDA*
+/// - ResolucionPorAnchura: estrategia con BFS
+/// 
+/// Permite cambiar el algoritmo fácilmente sin modificar el resto del código.
+/// </summary>
 class Program
 {
     static void Main(string[] args)
@@ -14,8 +22,9 @@ class Program
         // El modo manual
         var modoManual = new JuegoManual();
 
-        // El modo automático
-        var modoAutomatico = new ResolverAutomaticamente();
+        // PATRÓN STRATEGY: Puedes elegir qué estrategia usar
+        IEstrategiaDeResolucion estrategiaActual = new ResolverAutomaticamente();
+
         var verificar = new VerificarSiGano();
 
         // Tablero inicial (puedes cambiarlo)
@@ -61,10 +70,43 @@ class Program
             // ═══════════════════════════════════════════════════════════
             if (opcion == "1")
             {
+                // Primero elegir la estrategia
+                mostrar.Limpiar();
+                mostrar.MostrarMensaje("═══════════════════════════════════════");
+                mostrar.MostrarMensaje("  SELECCIONAR ALGORITMO");
+                mostrar.MostrarMensaje("═══════════════════════════════════════");
+                mostrar.MostrarMensaje("");
+                mostrar.MostrarMensaje("Algoritmo actual: " + estrategiaActual.Nombre);
+                mostrar.MostrarMensaje("");
+                mostrar.MostrarMensaje("  1 - IDA* (rápido, más complejo)");
+                mostrar.MostrarMensaje("  2 - BFS (simple, más lento)");
+                mostrar.MostrarMensaje("  0 - Volver");
+                mostrar.MostrarMensaje("");
+                Console.Write("Tu opción: ");
+                
+                string? opcionAlgoritmo = Console.ReadLine()?.Trim();
+                
+                if (opcionAlgoritmo == "0")
+                    continue;
+                    
+                if (opcionAlgoritmo == "1")
+                    estrategiaActual = new ResolverAutomaticamente();
+                else if (opcionAlgoritmo == "2")
+                    estrategiaActual = new ResolucionPorAnchura();
+                else
+                {
+                    mostrar.MostrarError("Opción no válida.");
+                    Thread.Sleep(1500);
+                    continue;
+                }
+
+                // Ahora resolver con la estrategia elegida
                 mostrar.Limpiar();
                 mostrar.MostrarMensaje("═══════════════════════════════════════");
                 mostrar.MostrarMensaje("  MODO AUTOMÁTICO");
                 mostrar.MostrarMensaje("═══════════════════════════════════════");
+                mostrar.MostrarMensaje("");
+                mostrar.MostrarMensaje("Usando: " + estrategiaActual.Nombre);
                 mostrar.MostrarMensaje("");
                 mostrar.Mostrar(tableroActual);
 
@@ -80,7 +122,7 @@ class Program
                 mostrar.MostrarMensaje("");
 
                 var cronometro = System.Diagnostics.Stopwatch.StartNew();
-                var solucion = modoAutomatico.Resolver(tableroActual);
+                var solucion = estrategiaActual.Resolver(tableroActual);
                 cronometro.Stop();
 
                 if (solucion == null)

@@ -3,7 +3,10 @@ using PuzzleOcho.Compartido;
 namespace PuzzleOcho.ModoAutomatico;
 
 /// <summary>
-/// MODO AUTOMÁTICO - La computadora resuelve el puzzle.
+/// MODO AUTOMÁTICO - La computadora resuelve el puzzle usando IDA*.
+/// 
+/// PATRÓN STRATEGY: Esta es una estrategia concreta de resolución.
+/// Implementa la interfaz IEstrategiaDeResolucion.
 /// 
 /// Usa un algoritmo inteligente llamado IDA* que:
 /// 1. Explora los caminos que parecen más prometedores primero
@@ -13,7 +16,7 @@ namespace PuzzleOcho.ModoAutomatico;
 /// 
 /// Es como buscar un tesoro: primero cerca, luego más lejos.
 /// </summary>
-public class ResolverAutomaticamente
+public class ResolverAutomaticamente : IEstrategiaDeResolucion
 {
     private readonly MoverFichas _mover;
     private readonly VerificarSiGano _verificar;
@@ -22,6 +25,8 @@ public class ResolverAutomaticamente
     // Variables que usa mientras busca
     private List<Tablero> _camino;
     private HashSet<string> _tablerosVistos;
+
+    public string Nombre => "IDA* (Iterative Deepening A*)";
 
     public ResolverAutomaticamente()
     {
