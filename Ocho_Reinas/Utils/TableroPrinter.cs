@@ -2,36 +2,41 @@
 
 namespace Ocho_Reinas.Utils;
 
-/// <summary>
-/// Clase encargada SOLO de imprimir el tablero en la consola.
-/// </summary>
+
 public static class TableroPrinter
 {
+  
+    private static IVistaTablero _vistaActual = new VistaSimple();
+
+    /// <summary>
+    /// Cambia la estrategia de visualización.
+    /// </summary>
+    public static IVistaTablero VistaActual
+    {
+        get => _vistaActual;
+        set => _vistaActual = value ?? new VistaSimple();
+    }
+
+    /// <summary>
+    /// Imprime el tablero usando la estrategia actual.
+    /// </summary>
     public static void Imprimir(Tablero tablero)
     {
-        Console.WriteLine("\n   TABLERO DE AJEDREZ (R = Reina)\n");
+        _vistaActual.Mostrar(tablero);
+    }
+  
+    public static void UsarVistaSimple()
+    {
+        VistaActual = new VistaSimple();
+    }
 
-        // Encabezado de columnas
-        Console.Write("    ");
-        for (int c = 0; c < tablero.Tamaño; c++)
-            Console.Write($"{c}  ");
-        Console.WriteLine();
-        Console.WriteLine("   " + new string('-', tablero.Tamaño * 3));
+    public static void UsarVistaColorida()
+    {
+        VistaActual = new VistaColorida();
+    }
 
-        // Filas
-        for (int fila = 0; fila < tablero.Tamaño; fila++)
-        {
-            Console.Write($"{fila} | "); // Número de fila
-
-            for (int col = 0; col < tablero.Tamaño; col++)
-            {
-                bool hayReina = tablero.Reinas.Any(r => r.Fila == fila && r.Columna == col);
-                Console.Write(hayReina ? "R  " : ".  ");
-            }
-
-            Console.WriteLine();
-        }
-
-        Console.WriteLine();
+    public static void UsarVistaEmojis()
+    {
+        VistaActual = new VistaEmojis();
     }
 }
