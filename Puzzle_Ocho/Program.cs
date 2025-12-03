@@ -16,10 +16,9 @@ class Program
     {
         Console.OutputEncoding = System.Text.Encoding.UTF8;
 
-        // Cosas que se usan en ambos modos
         var mostrar = new MostrarTablero();
 
-        // El modo manual
+       
         var modoManual = new JuegoManual();
 
         // PATRÓN STRATEGY: Puedes elegir qué estrategia usar
@@ -27,7 +26,7 @@ class Program
 
         var verificar = new VerificarSiGano();
 
-        // Tablero inicial (puedes cambiarlo)
+        // Tablero inicial 
         int[] fichas = { 1, 2, 3, 4, 5, 6, 0, 7, 8 };
         var tableroActual = new Tablero(fichas);
 
@@ -45,10 +44,10 @@ class Program
             mostrar.MostrarMensaje("Tablero actual:");
             mostrar.Mostrar(tableroActual);
 
-            mostrar.MostrarMensaje("¿Qué quieres hacer?");
+            mostrar.MostrarMensaje("Elije una opcion:");
             mostrar.MostrarMensaje("");
-            mostrar.MostrarMensaje("  1 - Que la computadora lo resuelva");
-            mostrar.MostrarMensaje("  2 - Jugar yo mismo");
+            mostrar.MostrarMensaje("  1 - Resolver automaticamente");
+            mostrar.MostrarMensaje("  2 - Jugar");
             mostrar.MostrarMensaje("  3 - Cambiar el tablero");
             mostrar.MostrarMensaje("  0 - Salir");
             mostrar.MostrarMensaje("");
